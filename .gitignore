@@ -1,0 +1,17 @@
+# large data files — full tables held out of the repo (see README)
+output/*.csv
+
+# but keep the small samples
+!output/samples/
+
+# Claude Code working directory
+.claude/
+
+# credentials / config — never commit
+db/my.cnf
+*.env
+.env
+
+# OS cruft
+.DS_Store
+Thumbs.db

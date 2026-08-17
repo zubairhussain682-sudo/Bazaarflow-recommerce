@@ -1,1 +1,97 @@
 # BazaarFlow — Analysis Log
+
+## Familiarization — units table
+
+### Units by category (all categories; structural check)
+
+**Question:** how does supply distribute across the six categories, and what
+does that set up for diagnostic resolution?
+
+**Finding:** Supply is two-tier. Smartphones (7,701 units, 27.8%) and laptops
+(5,562, 20.1%) lead; lenses, consoles, cameras, and audio cluster tightly at
+~13% each. This clustering is structural, not a market signal — supply was
+allocated to competitive-neighbourhood fragmentation, not category popularity,
+so the four-way tie must not be read as demand.
+
+Model breadth varies sharply and this is bankable: phones span 21 models,
+laptops 7, the rest 5–6. Breadth is the number of distinct competitive slots,
+not how full each is — density can't be read here (it needs the peer-group
+denominator from listings). Consequence for the diagnosis: phones offer the
+most cells and the highest diagnostic resolution; the 5-model categories will
+run thin, and "insufficient evidence" is the correct, expected output there — a
+reason phones is one of the two chosen diagnosis categories.
+
+**Not concluded:** seller counts per category (phones 145 … lenses 83) are
+participation — presence in a category, double-counted across categories — not
+distinct-seller totals and not intensity. No claim about concentration or
+seller value is supported by this table alone; mean units-per-seller would hide
+skew and is deliberately not reported.
+
+### Units by source channel (all categories; structural check)
+
+**Question:** is supply spread across sourcing channels or dominated by one —
+and does channel access behave as expected?
+
+**Finding:** Five channels, fairly even — buyback 25.1%, retail-return 24.9%,
+trade-in 19.8%, auction 17.6%, surplus 12.6%. No channel dominates supply, so
+channel is a live variable across the seller base rather than a corner case.
+
+Access: seller participation per channel is near-flat (~330 sellers each for
+buyback/retail/trade-in, 261 surplus, 182 auction). Access-gating is
+directionally present — auction and surplus are the least-touched — but far
+from a hard "large-sellers-only" wall. Channel access is a lean, not a gate.
+Caveat banked: this is participation (how many sellers appear in a channel),
+not intensity (what share of a seller's volume it carries) — the concentration
+question is deferred to a seller-level channel-mix read, where the right
+denominator lives.
+
+Flag raised here, resolved below: pre-listing abandonment is concentrated in
+direct buyback (~93% of all abandonments), against the initial expectation that
+blind channels would abandon most. Logged as a live anomaly at this point;
+resolved in the channel-cost-structure entry that follows.
+
+### Channel cost structure (all categories; construction-level check, deliberately un-scoped)
+
+**Question:** before trusting any margin or sourcing-competence reading, does a
+seller's sourcing channel behave as a distinct economic lever — and in what way?
+
+**Finding:** Channels separate cleanly on cost level — direct buyback highest
+(mean landed ₹21,973), auction lowest (₹9,013), with trade-in, surplus, and
+retail-return between. This confirms the squeeze is real: two sellers listing
+the same model can carry materially different cost floors depending on how they
+sourced, so margin is a genuine axis of seller value, not a restatement of
+price.
+
+But channels do not separate on cost predictability. The acquisition-to-refurb
+relationship is uniformly moderate-positive across all five channels
+(0.42–0.52), and landed-cost spread does not follow the expected pattern —
+buyback, which should be the most predictable, carries the widest spread
+(₹19,743). So the intuition that "blind channels carry unpredictable cost while
+inspected channels are reliable" does not hold in this marketplace: channel
+tells you how expensive, not how risky.
+
+Resolves the abandonment anomaly: buyback's pre-listing abandonment
+concentration is the downstream symptom of its wide landed-cost spread — a
+wider distribution has a fatter tail past the point where refurb exceeds viable
+resale, so the abandonment rule fires there hardest. One cause, two visible
+effects; not a separate irregularity.
+
+**Licenses / costs:**
+
+- Keeps: channel-cost level as an input to the buys-well reading (did a seller
+  source cheaply and cleanly). Margin and revenue-efficiency foundations intact.
+- Removes: channel as a risk-profile instrument. Sourcing sophistication cannot
+  be read from cost-variance management by channel, because that variance
+  signature isn't present. The buys-well diagnosis rests on cost level and
+  outcomes, not risk management.
+
+**Where it points:** channel is a real but single-dimensional lever (level, not
+risk). Sourcing-competence claims must be scoped to "sourced cheap/clean" and
+must not overreach into "managed blind-channel risk well." Next familiarization
+step returns to the two diagnosis categories (phones, consoles) and the
+cost/price columns the value axes consume.
+
+**Discipline note:** this check ran across all six categories deliberately — it
+characterizes marketplace-wide cost structure, which is category-independent;
+narrowing to two categories would weaken the read for no gain. Scope narrows
+for diagnosis; it stays wide for structural checks.

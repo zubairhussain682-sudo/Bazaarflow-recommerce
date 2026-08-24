@@ -95,3 +95,42 @@ cost/price columns the value axes consume.
 characterizes marketplace-wide cost structure, which is category-independent;
 narrowing to two categories would weaken the read for no gain. Scope narrows
 for diagnosis; it stays wide for structural checks.
+
+## Data-integrity check: buyback abandonment anomaly
+
+**Question:** Direct-buyback shows a 14.5% pre-listing abandonment rate —
+roughly 20× every other sourcing channel. Before trusting abandonment as a
+sourcing-quality signal, is this real seller behaviour or a data artifact?
+
+**Method:** Two cuts on the units table. (1) Cost signature by channel × fate.
+The other four channels abandon coherently — units where refurb cost exceeds
+what the unit can recover (refurb-to-acquisition ratio > 1). Buyback inverts:
+its abandoned units carry higher acquisition cost and lower, in-line refurb
+(ratio ~0.11). (2) Buyback broken out by category × fate against an all-category
+cost baseline, to test whether the pattern is genuine or just category mix
+(abandoned units skewing toward expensive categories).
+
+**Result:** The acquisition-cost gap holds within all six categories — abandoned
+buyback units run ~2× the acquisition cost of listed ones, consistently, with
+no thin-cell noise. So it's a real within-category pattern, not a composition
+effect. But refurb-to-acquisition stays uniformly low (~0.08–0.13) and nearly
+identical between abandoned and listed units — these are not units killed by
+expensive repairs.
+
+**Reading:** This doesn't hold together as seller behaviour. No operator
+harvests a cheaply-repairable unit for parts because it was expensive to buy —
+they'd list it to recover the outlay. And the effect is implausibly uniform: a
+clean ~2× multiple across all six categories, where real sourcing behaviour
+would vary by category and operator. A pattern that regular is a signature of
+the upstream data pipeline, not the market — buyback's abandonment flag appears
+tied to acquisition cost rather than repair economics.
+
+**Impact on the analysis:** Buyback abandonment can't be used as a "buys badly"
+/ sourcing-competence signal — it tracks acquisition price, not sourcing skill.
+Any metric leaning on it (liquidity contribution, the buys-well/sells-well
+sourcing read) must exclude or flag buyback. The anomaly is contained to
+buyback — the other four channels' abandonment data is coherent and usable.
+
+**Open:** Confirm against the upstream data-capture logic before finalizing;
+behaviour-level evidence is strong but the root cause should be verified at
+source.

@@ -134,3 +134,48 @@ buyback — the other four channels' abandonment data is coherent and usable.
 **Open:** Confirm against the upstream data-capture logic before finalizing;
 behaviour-level evidence is strong but the root cause should be verified at
 source.
+
+## Familiarization: units cost distributions and exit-state spread
+
+**Question:** Do the continuous cost columns (acquisition, refurb, recovery)
+match the structure the model intends, and how much of supply is unresolved at
+the observation window's close — the censoring the liquidity metric will have to
+correct for?
+
+**Method:** Rendered the three cost columns' shape via the Python harness (SQL
+pull → ECDF/histogram by skew), each pulled in its own scope so per-column NULL
+meaning is preserved — recovery_value filtered to `IS NOT NULL` so its shape
+describes actual recoveries, not a blend of not-applicable and genuine-zero.
+Exit-state spread and the censored count read in SQL (a table, not a picture).
+
+![acquisition_cost distribution](../analysis/plots/acquisition_cost.png)
+
+![refurb_cost distribution](../analysis/plots/refurb_cost.png)
+
+![recovery_value distribution, recovery-bearing exits](../analysis/plots/recovery_value_resolved_recovery_bearing.png)
+
+**Result:** acquisition_cost right-skewed (median ₹8,591, p90 ₹28,231, p99
+₹66,520, skew 2.7). refurb_cost sharply heavy-tailed (median ₹905, p99 ₹19,320,
+skew 6.4). recovery_value on recovery-bearing exits (n=4,721) right-skewed
+(median ₹1,993, skew 3.0). No NULLs in acquisition or refurb. Exit-state: sold
+60.5%, unresolved/censored 22.5% (6,232), wholesale_liquidation 4.0%,
+abandoned_pre_listing 3.9%, parts_harvest 3.5%, write_off 2.8%, recycle 2.8%.
+
+**Reading:** Cost columns behave as the model intends — the refurb heavy tail
+(mostly-small, rare-catastrophic) is the real mechanism, not an artifact. This
+is load-bearing downstream: refurb feeds the write-off term in revenue
+efficiency, so the catastrophic tail is a genuine margin-destruction path. The
+dominant read is the 22.5% censored: units acquired but unresolved when the
+window closed at week 52.
+
+**Impact on analysis:** 22.5% censored is the denominator-honesty fact for
+liquidity contribution — counting these as sell-through failures would punish
+sellers whose newest inventory hasn't had time to resolve, and that bias falls
+hardest on scaling sellers (largest, newest cohort). Liquidity must gate on
+fully-exposed cohorts, not raw acquired-vs-sold. Bank 22.5% as the size of the
+correction.
+
+**Open:** Population-level familiarization only — no per-category or per-seller
+cut, nothing about seller value read here. Recovery shape covers only
+recovery-bearing exits; write-off zeros and not-applicable NULLs are separate
+facts on the exit-state table, not this distribution.

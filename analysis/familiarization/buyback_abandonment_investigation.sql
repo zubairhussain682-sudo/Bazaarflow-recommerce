@@ -66,3 +66,15 @@ WHERE u.source_channel = 'direct_buyback'
 -- cat_ref cols in GROUP BY are a syntactic tax (functionally determined by category, grain unchanged)
 GROUP BY category, fate, cat_ref.cat_avg_acq, cat_ref.cat_avg_landed
 ORDER BY category, fate;
+
+
+-- Exit-state distribution + censoring count.
+-- exit_type IS NULL = unresolved at week 52 = the censored cohort (denominator-honesty
+-- fact for liquidity contribution: acquired-but-not-yet-resolved, must not count as failures).
+SELECT
+    COALESCE(exit_type, 'UNRESOLVED (censored)')          AS exit_state,
+    COUNT(*)                                              AS n_units,
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1)    AS pct_of_total
+FROM units
+GROUP BY exit_type
+ORDER BY n_units DESC;

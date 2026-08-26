@@ -12,6 +12,12 @@ db/my.cnf
 *.env
 .env
 
+# regenerable plots — ignored by default, except the committed evidence plots
+analysis/plots/*
+!analysis/plots/acquisition_cost.png
+!analysis/plots/refurb_cost.png
+!analysis/plots/recovery_value_resolved_recovery_bearing.png
+
 # OS cruft
 .DS_Store
 Thumbs.db

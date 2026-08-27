@@ -227,3 +227,76 @@ diagnosis-phase question, not read here. The exit-type mix among stale-deaths
 (how dead stock is disposed of — liquidation vs parts vs write-off vs recycle)
 is a separate thread feeding revenue efficiency's recovery term; not pursued in
 this pass.
+
+## Familiarization: positional inputs — peer-group population, price divergence, live density
+
+**Question:** The positional axis reads where a seller chose to stand relative to
+their competitive neighbourhood. Three inputs have to be sound before that
+reading is trustworthy: are peer groups populated enough for within-group
+position to mean anything; does the original positioning decision survive as
+evidence once prices start moving; and how crowded is a neighbourhood in
+practice, given that crowding here is purely structural with no parameter to
+inspect?
+
+**Why these queries:** Each answers a way the positional axis could fail
+silently. Peer-group population tests the denominator — position within a group
+is noise if the group is thin. Entry-vs-current price tests evidence survival —
+if repricing pulled every listing toward the market reference, the original
+stand would be erased and overreach would be unreadable. Live density tests the
+competitive reality — lifetime listing counts badly overstate crowding, since
+listings enter and die continuously, so the honest measure reconstructs how many
+substitutes were live at each point in the mature window (weeks 30–52; earlier
+ticks are structurally sparse and carry no crowding evidence).
+
+**Method:** (1) Two-level aggregation — listings counted per peer group, then
+those counts summarized per category — since statistics about an aggregate need
+the aggregate materialized first. (2) Three-way comparison of `current_price`
+against `entry_price`, including an upward-movement case that should be
+impossible, surfaced deliberately so a mechanism surprise couldn't hide; cut
+depth normalized to entry price so moves are comparable across the price range.
+(3) Interval join of listings against a generated week series (`week >= start AND
+week <= end`), converting listing spans into per-week live states; NULL
+`deactivated_at` treated as still-live through window close, preserved as
+liveness rather than dropped.
+
+**Result:** Peer-group structure matches design — phones 42 groups, laptops 21,
+consoles 8, others 5 each; total ~24.4k listings; thinnest group 125 lifetime
+listings, so nothing is starved on a lifetime basis. Evenness varies: the 5–8
+group categories are near-uniform (max/min ratio 1.1), phones and laptops
+genuinely varied (2.1, 2.0) — an allocation signature, not a market fact. Price
+movement: 87.4% of listings unchanged, 12.6% (3,073) repriced down, zero
+repriced up; typical cut 7.3% of entry price, bounded 2.7–24.7%. Live density in
+the mature window, mean per group: audio 122, cameras 118, lenses 81, consoles
+80, laptops 44, smartphones 38 — with minima of 39 (consoles), 4 (phones), 2
+(laptops).
+
+**Reading:** All three inputs clear, with one caveat. Entry price is sound as the
+overreach input: repricing fired on a workable minority, moved down only
+(mechanism confirmed), and moved reluctantly — a 7% trim leaves a seller who
+stood 30% above their peers still standing high, so the original mistake is not
+laundered by its own correction. Live density inverts with group count: consoles
+is consistently dense (mean 80, never below 39) and is the clean crowding read
+the scope cut assumed — now demonstrated rather than asserted. Phones bought
+breadth by paying in density; its 42 groups yield the most seller × category
+cells but the floor drops to 4 live listings, where within-group position is
+close to meaningless.
+
+**Impact on analysis:** Positional readings in phones require a minimum-density
+gate — a verdict drawn from a 4-listing group cannot carry the weight of one
+drawn from a 117-listing group. Threshold is a Phase 3 decision; the need for it
+is established here. The two in-scope categories are complementary rather than
+redundant: phones supplies resolution (many cells, some thin), consoles supplies
+robustness (fewer cells, all dense) — each covers the other's weakness, which
+strengthens the comparative claim. Note also that repricing is selected by an
+age-AND-gap rule, so the 3,073 repriced listings are structurally the slow
+movers, not a random subset. Repricing frequency is therefore not a
+seller-competence signal (the rule is uniform across sellers), but the repriced
+flag is a candidate input to the overreach signature, where "stood high,
+repriced, still failed" is stronger evidence than price position alone.
+
+**Open:** Minimum-density threshold not set. Whether repriced listings skew
+toward non-sale exits is a diagnosis-phase question (an outcome slice, not a
+distribution read) — hypothesis banked, not tested. The brief's ~50–60
+live-per-group expectation is exceeded in four categories and undershot in
+phones and laptops; the two in-scope categories sit at 38 and 80, on opposite
+sides of it, so 50–60 should not be treated as a norm.

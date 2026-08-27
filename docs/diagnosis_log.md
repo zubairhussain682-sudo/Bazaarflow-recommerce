@@ -179,3 +179,51 @@ correction.
 cut, nothing about seller value read here. Recovery shape covers only
 recovery-bearing exits; write-off zeros and not-applicable NULLs are separate
 facts on the exit-state table, not this distribution.
+
+## Familiarization: the censoring correction — sized and bounded
+
+**Question:** 22.5% of units were unresolved when the observation window closed
+at week 52. Liquidity contribution is a completion rate (units sold ÷ units
+acquired), so unresolved units cannot sit in its denominator as failures. Two
+things needed pinning before that correction is implementable: how much supply
+sits inside the danger zone, and where exactly the exposure boundary falls.
+
+**Method:** Two cuts. (1) Acquisition timing across the 52-week window, bucketed
+to weeks with a running cumulative share, to see the growth curve's shape and
+size the supply acquired late. (2) Empirical exposure window, measured as
+live-duration (`deactivated_at − created_at`) on listings that died unsold —
+joined to units and filtered on `exit_type <> 'sold'` so sale-deaths (fast, good
+outcomes) don't contaminate the measurement of staleness-deaths.
+
+**Result:** Acquisition is monotonically back-loaded — 52 units in week 0
+climbing to 1,083 in week 51; weeks 44–51 alone carry ~30% of all supply.
+Cumulative share at week 39 is 56.8%, so 43.2% of supply was acquired inside the
+final 13 weeks. The exposure window is not approximate: of 3,635 stale-death
+listings, 80.1% died at exactly 13 live-weeks and 19.9% at 14 (weekly-tick
+rounding of a fixed threshold). Nothing dies earlier or later — listing
+deactivation is a hard 13-week rule.
+
+**Reading:** The 13-week exposure window is confirmed empirically, not borrowed
+from spec — so the fully-exposed cutoff at week 39 (52 − 13) is exact. Because
+acquisition accelerates through the window, the gate does not trim a thin tail;
+it excludes the fattest part of the distribution. That 43.2% is a direct
+consequence of marketplace growth, not a data problem.
+
+**Impact on analysis:** Liquidity contribution computes only over units acquired
+on or before week 39 — roughly 15,700 fully-exposed units. Critically, this gate
+attaches to the metric, not to the dataset: units acquired after week 39 remain
+fully admissible for revenue efficiency (which needs a resolved outcome, not a
+full window), for all cost and sourcing reads, and for peer-group density.
+Applying the exposure filter globally would discard real information from
+questions that never needed it. The residual constraint is not supply loss but
+cell-level power at seller × category grain — small or late-joining sellers may
+hold zero fully-exposed units, which returns "insufficient exposure," a valid
+output structurally distinct from deprioritize. Phones and consoles, the
+in-scope categories, are the two best able to absorb the gate (densest cells,
+over-provisioned respectively).
+
+**Open:** Exposure-gated cohort sizes at seller × category grain are a
+diagnosis-phase question, not read here. The exit-type mix among stale-deaths
+(how dead stock is disposed of — liquidation vs parts vs write-off vs recycle)
+is a separate thread feeding revenue efficiency's recovery term; not pursued in
+this pass.

@@ -300,3 +300,104 @@ distribution read) — hypothesis banked, not tested. The brief's ~50–60
 live-per-group expectation is exceeded in four categories and undershot in
 phones and laptops; the two in-scope categories sit at 38 and 80, on opposite
 sides of it, so 50–60 should not be treated as a norm.
+
+## Scope decision: trust leverage partially tested, deferred
+
+**Question:** This pass operationalises four seller-value dimensions rather than
+the full panel. Before accepting that boundary, one dimension left out deserved
+a check — trust leverage, which asks whether a seller's credibility converts
+into better outcomes. Losing it means losing a specific and useful diagnosis:
+"this seller is held back by the certification tier," a lever the platform
+directly controls. Worth confirming as a real trade rather than assuming it.
+
+**Why we checked before deciding:** In this marketplace buyers never see who they
+are buying from. A seller's reputation reaches the buyer through two routes only
+— where the platform ranks their listings, and the Assured/Select badge on the
+listing. The badge is by far the more directly measurable of the two, so it was
+the sensible first test: does a seller's reputation actually determine whether
+their listings earn Select? There was also a technical concern to rule out: if
+reputation and the badge moved together too tightly, we could not tell whether
+"Select listings sell better" means the badge helps or simply that better
+sellers hold the badges — two findings requiring two different actions.
+
+**Method:** Sellers active in phones and consoles were sorted by reputation into
+four equal-sized bands (lowest quarter to highest), using rank rather than fixed
+rating cutoffs so the bands reflect the actual spread rather than an assumed
+scale. For each seller we measured the share of their listings carrying Select,
+calculated within each category. Sellers with fewer than ten listings in a
+category were excluded, since a badge share computed on a handful of listings is
+noise. Crucially, we reported the range within each band, not only the average —
+because the question is not whether averages rise but whether reputation
+explains badge attainment, and that is answered by comparing variation between
+bands against variation within them.
+
+**Result:** Reputation moves badge attainment, but only slightly. From the
+lowest-reputation quarter to the highest, the share of listings earning Select
+rises from about 27% to 41% — fourteen points across the entire reputation
+range, with the top two bands nearly identical (39% and 41%).
+
+The spread inside each band is far larger. Among the highest-reputation console
+sellers, individual badge rates run from 21% to 90%. Among the lowest-reputation
+phone sellers, from 13% to 52%. Variation within a reputation band is roughly
+four to five times the variation between bands — two sellers with near-identical
+reputations can have completely different badge rates, and poorly-rated sellers
+frequently out-earn well-rated ones.
+
+**Reading:** Two conclusions, and one important limit on how far they reach.
+
+The technical concern is resolved: reputation and the badge are clearly not
+locked together, so badge effects and seller effects could be separated cleanly.
+Trust leverage is identifiable and buildable.
+
+The badge itself, however, turns out to be a weak read on the seller. Because
+within-band variation swamps between-band variation, reputation explains only a
+small share of who earns Select. Most of it appears driven by the listing itself
+— where the unit was sourced and what condition it arrived in.
+
+The limit, and it is the important part: this tests one of credibility's two
+channels, not the dimension. Reputation also reaches buyers through platform
+ranking, which operates earlier in the buying journey and is the broader carrier
+of the two. We have measured nothing about that channel. So what is established
+is narrow and specific — the badge is only loosely tied to the seller — and it
+does not establish that credibility fails to convert into outcomes. That
+question remains genuinely open. Reading it properly means comparing outcomes
+for sellers of differing reputation at matched price and matched listing
+conditions, across the funnel rather than at any single point.
+
+**Decision:** Trust leverage is deferred, not discarded, and not disproven. The
+cheaper and more legible half of the dimension was tested and came back weak.
+Building the dimension on the remaining channel would require the
+matched-comparison work described above — a substantially heavier and more
+methodologically delicate construction than this engagement's timeline supports,
+and one where mis-attribution is a known risk. The defer is therefore on cost
+and remaining uncertainty, not on a finding that the dimension is thin. Should
+this analysis be extended, trust leverage remains a live candidate with its
+identifiability already confirmed — which is itself a useful result to carry
+forward.
+
+**Scope of this finding:** Both measurements cover phones and consoles only, the
+two categories in immediate scope. Certification standards are deliberately
+category-dependent — the badge is easier to earn where the platform can verify
+condition reliably, which describes phones and consoles better than it describes
+optics or audio. The finding should not be generalised to the other four
+categories, where the badge's informativeness and credibility's role may differ
+substantially. Those categories are likewise deferred rather than cut: outside
+Bazaarflow's immediate concern for this pass, not outside the method's reach.
+
+**What this costs, stated plainly:** Two diagnoses cannot be issued here. We
+cannot flag "this seller is gated by certification" as a distinct finding, and
+we cannot flag sellers whose performance is unstable over time rather than
+simply weak (a separate deferred dimension). Consequently, where the analysis
+finds no case for supporting a seller, that is reported as "no case found within
+the instrumented panel" rather than as a final verdict — separating "we looked
+and found nothing" from "we did not build the instrument that would have
+looked."
+
+**Open:** Whether credibility converts through platform ranking — the untested
+half of this dimension. Funnel efficiency, which identifies where in the buying
+journey a seller loses customers rather than only that they do, remains the
+strongest candidate extension, not attempted here because it requires processing
+the full interaction history at listing grain. Also open: this reading used band
+extremes rather than a full within-band distribution; adequate for a scope
+decision, but a finding carrying more analytical weight would warrant the
+tighter measure.

@@ -401,3 +401,75 @@ the full interaction history at listing grain. Also open: this reading used band
 extremes rather than a full within-band distribution; adequate for a scope
 decision, but a finding carrying more analytical weight would warrant the
 tighter measure.
+
+## Familiarization: auction lot structure and outcome clustering
+
+**Question:** Auction purchases are made as sealed batches — a seller bids on a
+pallet of units without inspecting them. If the units in a batch turn out to
+share a common condition problem, then a seller's losses arrive in clusters
+rather than scattered independently across their inventory. That distinction
+decides whether "this seller buys badly" is a judgment about their skill or a
+description of their luck, which makes it load-bearing for any sourcing verdict.
+
+**Why this matters before building anything:** If batch outcomes were independent
+— each unit succeeding or failing on its own — then a seller buying in volume
+would see good and bad units average out, and auction would simply become the
+cheapest reliable channel. Sourcing would stop being a competence and become an
+obvious arbitrage. If outcomes cluster, the arithmetic changes completely: a
+seller who bought four batches of eight units has made four bets, not
+thirty-two, and no amount of volume diversifies that risk away. Scoring their
+dead-stock rate as sourcing judgment would then be scoring a dice roll.
+
+**Method:** Two cuts. First, confirming the batch identifier is populated only
+where it should be, so any clustering found is genuinely about auction purchases
+and not contamination from another channel. Second, calculating each batch's
+failure rate — the share of its units that resolved without selling — and
+looking at how those rates are distributed across batches. Units still
+unresolved at the close of the observation window were excluded from the
+calculation entirely, since not-yet-sold is not the same as failed. Batches with
+fewer than three resolved units were dropped as too thin to produce a meaningful
+rate.
+
+**Result:** Batch identifiers are cleanly scoped — present on all 4,882 auction
+units and absent from all 6,960 buyback, 6,899 retail-return, 5,483 trade-in and
+3,491 surplus units. 608 distinct batches, averaging 8 units each.
+
+Batch failure rates are concentrated at both extremes. 53.6% of batches (260)
+came through with zero failures. At the other end, 7.8% (38 batches) lost more
+than three-fifths of their units and a further 4.9% (24 batches) lost more than
+four-fifths. The middle bands are comparatively sparse: 14.2%, 10.7% and 8.7%
+across the 1–20%, 21–40% and 41–60% ranges.
+
+**Reading:** That two-tailed shape is the finding. If units failed independently
+at the overall rate, nearly every batch of eight would land somewhere near that
+average — a batch losing seven of its eight units would require seven separate
+misfortunes in a row and would be almost unheard of. Instead we see 62 batches
+where the majority of the contents failed, alongside a large population of
+completely clean batches. Outcomes within a batch clearly move together: a batch
+tends to come good or come bad as a unit.
+
+Average batch size is flat across every failure band (7.9 to 8.9 units), which
+rules out the obvious alternative explanation — the disastrous batches are not
+small ones where a single unit swings the percentage, they are ordinary-sized
+batches that genuinely went wrong.
+
+**Impact on analysis:** Sourcing competence cannot be read from a seller's
+dead-stock rate alone. It must account for how many batches a seller bought, not
+how many units. A seller with thirty-two auction units acquired across four
+batches provides four independent observations, not thirty-two — treating unit
+count as sample size would badly overstate confidence in that seller's sourcing
+verdict, and would penalise a sound buyer who drew two bad pallets. Sellers with
+high auction volume spread across many batches can be assessed with reasonable
+confidence; sellers with few batches cannot, regardless of unit count.
+
+This also affects margin assessment. Because failures arrive in clusters
+traceable to single purchases, a seller's exposure to loss is more volatile than
+an independent-outcomes view would suggest. For auction-heavy sellers in
+particular, looking only at units that successfully sold gives an especially
+distorted picture, since the units that did not sell are concentrated rather
+than dispersed.
+
+**Open:** Batch counts per seller, and the threshold at which batch volume
+becomes sufficient for a confident sourcing verdict, are decisions for the
+analysis phase rather than readings taken here. Whether failure clustering
+differs between the two categories in scope has not been examined.

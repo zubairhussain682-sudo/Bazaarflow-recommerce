@@ -574,10 +574,7 @@ placed on that channel's abandonment figures is not a minor caveat: applied
 loosely, it would push sellers using that channel to the bottom of the
 efficiency ranking for reasons that say nothing about how well they operate.
 
-**Open:** Whether disposal routes are chosen by sellers or determined by unit
-condition has not been examined, and it matters — if the route is dictated by
-what the unit is rather than what the seller decides, disposal is not a
-competence and cannot be credited as one. Censored units have accumulated
-capital-time without a resolution; the cleanest treatment is to exclude them
-under the same exposure rule used elsewhere, but that should be an explicit
-choice when the measure is built rather than a default.
+**Open:** Censored units have accumulated capital-time without a resolution; the
+cleanest treatment is to exclude them under the same exposure rule used
+elsewhere, but that should be an explicit choice when the measure is built
+rather than a default.

@@ -473,3 +473,111 @@ than dispersed.
 becomes sufficient for a confident sourcing verdict, are decisions for the
 analysis phase rather than readings taken here. Whether failure clustering
 differs between the two categories in scope has not been examined.
+
+## Familiarization: revenue efficiency inputs — capital residence, sale values, and the loss side
+
+**Question:** Revenue efficiency asks how much return a seller generates per unit
+of capital tied up, over time. Before that can be computed, three inputs need
+checking. Two of them had never been examined at all: how long capital actually
+sits in a unit before it resolves, and what units sell for. The third emerged
+from the second — if sale prices never fall below cost, then losses must be
+realised somewhere else, and that somewhere had to be found.
+
+**Why these queries:** Efficiency is a return measure, not a margin measure, and
+the difference is entirely the time term. Two sellers with identical margins are
+not equally valuable to the platform if one turns their stock over four times a
+year and the other twice — the faster seller generates four times the
+transaction activity from the same inventory base, which is what platform
+support is ultimately allocated against. That makes holding duration the
+denominator of the whole dimension, and it had not been looked at.
+
+The known weakness of this measure is that it flatters. A unit that never sells
+generates no sale record, so a calculation built only on completed sales sees
+every success and none of the failures — and the distortion is worst precisely
+for sellers who price too ambitiously, since their occasional sales are
+unusually profitable. Correcting that requires knowing what the failures
+actually cost, which is why the loss side had to be measured directly rather
+than assumed.
+
+**Method:** Holding duration measured as the span between acquisition and
+resolution, split by how the unit ended, with capital burden expressed as cost
+multiplied by weeks held — the actual denominator term. Units still unresolved
+at the close of the observation window were excluded rather than counted as
+instant: unresolved is unfinished, not fast, and including them would make every
+seller appear quicker than they are. Sale values read at the grain margin will
+eventually be computed, joined from orders through listings to the originating
+unit. Recovery measured as a fraction of landed cost rather than in rupees,
+since ₹2,000 recovered is near-total loss on a ₹30,000 unit and a reasonable
+salvage on a ₹4,000 one.
+
+![capital burden by fate: dead stock costs no more to buy but consumes ~3x the capital-time](../analysis/plots/capital_weeks_by_fate.png)
+
+![recovery by disposal route: wholesale 50%, parts 31%, recycle 10%, write-off 0%](../analysis/plots/recovery_by_exit_route.png)
+
+**Result:** Holding duration. Units that sold resolved in 4.5 weeks on average,
+ranging from a single day to 129 days. Units that died did not: the fastest took
+99 days and the slowest 154, averaging 15.6 weeks. There is a hard floor —
+nothing fails quickly, because a listing must exhaust its full exposure period
+before it is withdrawn.
+
+Capital burden. Dead units are marginally cheaper to acquire and prepare than
+units that sell (₹12,819 against ₹14,662). But they consume roughly three times
+the capital-time: 199,659 rupee-weeks per unit against 63,732. The entire
+difference is duration.
+
+Sale values. Plausible against costs in every category, from audio (₹9,755
+average sale on ₹4,721 landed cost) to laptops (₹50,954 on ₹23,625). Of 16,762
+completed sales, none sold below its landed cost.
+
+The loss side. Losses are realised entirely through the disposal route a failed
+unit takes, and those routes differ sharply in what they return: wholesale
+liquidation recovers 50% of landed cost, parts harvest 31%, recycling 10%, and
+write-off nothing. The ranges are tight and do not overlap. Units abandoned
+before ever being listed recover 11% — but on a landed cost of ₹30,163, more
+than double any other route, destroying ₹26,791 per unit.
+
+**Reading:** The capital-burden gap is the important finding, and it is not
+obvious from cost alone. Dead stock is not expensive to buy — it is expensive to
+hold. A failed unit ties up ordinary money for three and a half times as long as
+a successful one and returns a fraction of it. Put concretely: a seller whose
+stock fails one time in five has roughly 20% of their units consuming over 40%
+of their capital-time while producing nothing.
+
+This is why a calculation based only on completed sales misleads so badly here.
+It omits not just the losses but the largest consumers of capital-time in a
+seller's inventory, understating the denominator while inflating the numerator.
+Both errors run in the same flattering direction.
+
+The zero below-cost sales is a structural fact worth holding: pricing has a
+floor at landed cost, so no sale in this marketplace loses money. Loss-cutting
+still happens — a seller with stock that will not move lets it age out and
+disposes of it — but it happens through the disposal route, never through the
+sale price. The two decisions stay cleanly separated, which means pricing
+behaviour reads as pure positioning intent, and how well a seller disposes of
+failed stock is measurable as a competence in its own right. On a typical
+₹12,700 unit that competence is worth ₹6,363 — the difference between
+liquidating and writing off.
+
+**Impact on analysis:** Revenue efficiency must be calculated across every unit a
+seller acquired, not every unit they sold, with failed units carrying their
+losses and their full capital burden. Anything else reproduces the flattery
+described above. Capital burden must be cost multiplied by time held, not cost
+alone, since duration is where dead stock does its damage.
+
+Abandonment now demands particular care. At 1,086 units destroying ₹26,791 each,
+it represents roughly ₹29 million of capital lost before those units ever
+reached a buyer — larger than write-off and recycling combined, and the single
+most destructive fate in the dataset. It is also concentrated in one sourcing
+channel where we have already established that abandonment does not behave like a
+genuine commercial decision. That combination means the exclusion previously
+placed on that channel's abandonment figures is not a minor caveat: applied
+loosely, it would push sellers using that channel to the bottom of the
+efficiency ranking for reasons that say nothing about how well they operate.
+
+**Open:** Whether disposal routes are chosen by sellers or determined by unit
+condition has not been examined, and it matters — if the route is dictated by
+what the unit is rather than what the seller decides, disposal is not a
+competence and cannot be credited as one. Censored units have accumulated
+capital-time without a resolution; the cleanest treatment is to exclude them
+under the same exposure rule used elsewhere, but that should be an explicit
+choice when the measure is built rather than a default.

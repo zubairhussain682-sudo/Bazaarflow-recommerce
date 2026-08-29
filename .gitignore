@@ -20,6 +20,8 @@ analysis/plots/*
 !analysis/plots/acquisition_cost.png
 !analysis/plots/refurb_cost.png
 !analysis/plots/recovery_value_resolved_recovery_bearing.png
+!analysis/plots/capital_weeks_by_fate.png
+!analysis/plots/recovery_by_exit_route.png
 
 # OS cruft
 .DS_Store

@@ -7,6 +7,9 @@ output/*.csv
 # Claude Code working directory
 .claude/
 
+# Python bytecode
+analysis/__pycache__/
+
 # credentials / config — never commit
 db/my.cnf
 *.env

@@ -77,14 +77,19 @@ Three disciplines hold throughout:
 
 ## 5. How to read this repository
 
-1. **[The analysis journal](docs/analysis_journal.md)** — the reasoning in the order it happened, with each figure shown beside the question it answered.
-2. **[SQL](sql/README.md)** — one query file per question, each linked to the journal entry it supports.
-3. **[Figures](figures/README.md)** — every chart, what it shows and where it is discussed.
-4. **[Data](data/README.md)** — what is and is not stored here, with sample rows of every table.
+1. **[The business problem](docs/business_problem.md)** — the decision this analysis supports, and where its evidence stops.
+2. **[The analytical framework](docs/analytical_framework.md)** — the four actions, the diagnostic panel, and why the evidence bar runs backwards.
+3. **[The analysis journal](docs/analysis_journal.md)** — the reasoning in the order it happened, with each figure shown beside the question it answered.
+4. **[Measurement methodology](docs/measurement_methodology.md)** and **[the data model](docs/data_model.md)** — the rules and the tables, when you want the definition behind a number.
+5. **[SQL](sql/README.md)**, **[figures](figures/README.md)** and **[data](data/README.md)** — the queries, the charts and what is stored here.
 
 ```text
 README.md                     this overview
 docs/
+  business_problem.md         the decision this analysis supports
+  analytical_framework.md     decision → cell → panel → verdict
+  data_model.md               the eight tables, their grains and what blank means
+  measurement_methodology.md  every rule, the mistake it prevents, and its evidence
   analysis_journal.md         how the reasoning developed, figure by figure
 figures/
   README.md                   index: what each figure shows and where it is discussed

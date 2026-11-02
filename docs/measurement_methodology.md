@@ -41,7 +41,7 @@ But a unit does not start that clock when it is bought. It starts when it is lis
 | Week 39 (13-week exposure only) | 15,750 | 581 (3.7%) |
 | **Week 34 (exposure plus listing lag)** | **11,656** | **4 (0.03%)** |
 
-The [journal entry on the censoring correction](analysis_journal.md#familiarization-the-censoring-correction--sized-and-bounded) set the cut-off at week 39 from the exposure window alone. That would have left 581 unfinished units in the denominator as non-sales — the very bias the gate exists to remove. This rule supersedes it.
+The [journal entry on the censoring correction](analysis_journal.md#6-sizing-the-censoring-correction) set the cut-off at week 39 from the exposure window alone. That would have left 581 unfinished units in the denominator as non-sales — the very bias the gate exists to remove. This rule supersedes it.
 
 **The gate belongs to the metric, not the dataset.** Acquisition is back-loaded, so the gate excludes the fattest part of the year, not a thin tail. Units acquired after week 34 remain fully admissible for revenue efficiency, which needs a resolved outcome rather than a full window, and for every cost, sourcing and density reading. Filtering them out globally would throw away evidence from questions that never needed the gate.
 

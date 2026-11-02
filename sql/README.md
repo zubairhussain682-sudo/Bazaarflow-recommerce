@@ -14,16 +14,16 @@ Each file answers one question. Files written for a journal entry open with a he
 
 | File | Question | Journal |
 | --- | --- | --- |
-| [`channel_cost_structure.sql`](data_audit/channel_cost_structure.sql) | Is sourcing channel a distinct economic lever, and in what way? | [Channel cost structure](../docs/analysis_journal.md#channel-cost-structure-all-categories-construction-level-check-deliberately-un-scoped) |
-| [`buyback_abandonment.sql`](data_audit/buyback_abandonment.sql) | Is buyback's abandonment rate seller behaviour, or something else? | [Buyback abandonment](../docs/analysis_journal.md#data-integrity-check-buyback-abandonment-anomaly) |
-| [`exit_state_and_censoring.sql`](data_audit/exit_state_and_censoring.sql) | How do units end, and how many are unresolved at close? | [Cost distributions and exit states](../docs/analysis_journal.md#familiarization-units-cost-distributions-and-exit-state-spread) |
-| [`exposure_window.sql`](data_audit/exposure_window.sql) | How much supply arrives late, and how long does an unsold listing stay live? | [The censoring correction](../docs/analysis_journal.md#familiarization-the-censoring-correction--sized-and-bounded) |
-| [`positional_inputs.sql`](data_audit/positional_inputs.sql) | Are peer groups populated, does entry price survive repricing, how crowded are groups? | [Positional inputs](../docs/analysis_journal.md#familiarization-positional-inputs--peer-group-population-price-divergence-live-density) |
-| [`auction_lot_clustering.sql`](data_audit/auction_lot_clustering.sql) | Do outcomes within an auction lot move together? | [Auction lot structure](../docs/analysis_journal.md#familiarization-auction-lot-structure-and-outcome-clustering) |
-| [`revenue_efficiency_inputs.sql`](data_audit/revenue_efficiency_inputs.sql) | How long is capital tied up, what do units sell for, where are losses realised? | [Revenue efficiency inputs](../docs/analysis_journal.md#familiarization-revenue-efficiency-inputs--capital-residence-sale-values-and-the-loss-side) |
+| [`channel_cost_structure.sql`](data_audit/channel_cost_structure.sql) | Is sourcing channel a distinct economic lever, and in what way? | [Channel cost structure](../docs/analysis_journal.md#3-does-sourcing-channel-change-a-sellers-economics) |
+| [`buyback_abandonment.sql`](data_audit/buyback_abandonment.sql) | Is buyback's abandonment rate seller behaviour, or something else? | [Buyback abandonment](../docs/analysis_journal.md#4-is-buyback-abandonment-real) |
+| [`exit_state_and_censoring.sql`](data_audit/exit_state_and_censoring.sql) | How do units end, and how many are unresolved at close? | [Cost distributions and exit states](../docs/analysis_journal.md#5-what-units-cost-and-how-much-is-unfinished) |
+| [`exposure_window.sql`](data_audit/exposure_window.sql) | How much supply arrives late, and how long does an unsold listing stay live? | [The censoring correction](../docs/analysis_journal.md#6-sizing-the-censoring-correction) |
+| [`positional_inputs.sql`](data_audit/positional_inputs.sql) | Are peer groups populated, does entry price survive repricing, how crowded are groups? | [Positional inputs](../docs/analysis_journal.md#7-can-we-read-where-a-seller-chose-to-stand) |
+| [`auction_lot_clustering.sql`](data_audit/auction_lot_clustering.sql) | Do outcomes within an auction lot move together? | [Auction lot structure](../docs/analysis_journal.md#9-do-auction-lots-succeed-and-fail-together) |
+| [`revenue_efficiency_inputs.sql`](data_audit/revenue_efficiency_inputs.sql) | How long is capital tied up, what do units sell for, where are losses realised? | [Revenue efficiency inputs](../docs/analysis_journal.md#10-revenue-efficiency-what-capital-costs-while-it-waits) |
 
 **`diagnostics/`** — queries behind scope decisions.
 
 | File | Question | Journal |
 | --- | --- | --- |
-| [`reputation_and_badge.sql`](diagnostics/reputation_and_badge.sql) | Does seller reputation determine whether listings earn the Select badge? | [Trust leverage scope decision](../docs/analysis_journal.md#scope-decision-trust-leverage-partially-tested-deferred) |
+| [`reputation_and_badge.sql`](diagnostics/reputation_and_badge.sql) | Does seller reputation determine whether listings earn the Select badge? | [Trust leverage scope decision](../docs/analysis_journal.md#8-trust-leverage-tested-in-part-deferred) |

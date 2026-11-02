@@ -9,8 +9,8 @@ file containing your [client] user/password, or leave it unset to use the
 default ~/.my.cnf lookup. No password is ever passed on a command line.
 
 Usage:
-  python db/load_and_verify.py --database bazaarflow [--defaults-file my.cnf]
-  python db/load_and_verify.py --database bazaarflow --verify-only
+  python scripts/setup/load_and_verify.py --database bazaarflow [--defaults-file my.cnf]
+  python scripts/setup/load_and_verify.py --database bazaarflow --verify-only
 """
 
 import argparse
@@ -73,7 +73,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--database", required=True)
     ap.add_argument("--defaults-file", default=None)
-    ap.add_argument("--schema", default="output/schema.sql")
+    ap.add_argument("--schema", default="sql/schema_understanding/raw_schema.sql")
     ap.add_argument("--verify-only", action="store_true")
     a = ap.parse_args()
     d = a.defaults_file
@@ -90,7 +90,7 @@ def main():
         run_sql(open(a.schema, encoding="utf-8").read(), db=a.database, defaults=d)
 
         print("loading 8 tables (foreign key checks stay ON)")
-        run_sql(open("db/load.sql", encoding="utf-8").read(), db=a.database,
+        run_sql(open("scripts/setup/load.sql", encoding="utf-8").read(), db=a.database,
                 defaults=d, local_infile=True)
 
     # ---------------------------------------------------------- (a) rows

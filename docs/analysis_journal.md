@@ -148,11 +148,11 @@ meaning is preserved — recovery_value filtered to `IS NOT NULL` so its shape
 describes actual recoveries, not a blend of not-applicable and genuine-zero.
 Exit-state spread and the censored count read in SQL (a table, not a picture).
 
-![acquisition_cost distribution](../analysis/plots/acquisition_cost.png)
+![acquisition_cost distribution](../figures/figure_01_acquisition_cost_distribution.png)
 
-![refurb_cost distribution](../analysis/plots/refurb_cost.png)
+![refurb_cost distribution](../figures/figure_02_refurb_cost_distribution.png)
 
-![recovery_value distribution, recovery-bearing exits](../analysis/plots/recovery_value_resolved_recovery_bearing.png)
+![recovery_value distribution, recovery-bearing exits](../figures/figure_03_recovery_value_distribution.png)
 
 **Result:** acquisition_cost right-skewed (median ₹8,591, p90 ₹28,231, p99
 ₹66,520, skew 2.7). refurb_cost sharply heavy-tailed (median ₹905, p99 ₹19,320,
@@ -510,9 +510,9 @@ unit. Recovery measured as a fraction of landed cost rather than in rupees,
 since ₹2,000 recovered is near-total loss on a ₹30,000 unit and a reasonable
 salvage on a ₹4,000 one.
 
-![capital burden by fate: dead stock costs no more to buy but consumes ~3x the capital-time](../analysis/plots/capital_weeks_by_fate.png)
+![capital burden by fate: dead stock costs no more to buy but consumes ~3x the capital-time](../figures/figure_04_capital_weeks_by_fate.png)
 
-![recovery by disposal route: wholesale 50%, parts 31%, recycle 10%, write-off 0%](../analysis/plots/recovery_by_exit_route.png)
+![recovery by disposal route: wholesale 50%, parts 31%, recycle 10%, write-off 0%](../figures/figure_05_recovery_by_exit_route.png)
 
 **Result:** Holding duration. Units that sold resolved in 4.5 weeks on average,
 ranging from a single day to 129 days. Units that died did not: the fastest took

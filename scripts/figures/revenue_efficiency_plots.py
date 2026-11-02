@@ -8,9 +8,11 @@ import matplotlib
 matplotlib.use("Agg")            # headless: renders to file, no GUI needed
 import matplotlib.pyplot as plt
 import os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "src"))
 from harness import pull
 
-PLOT_DIR = os.path.join(os.path.dirname(__file__), "plots")
+PLOT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "figures")
 os.makedirs(PLOT_DIR, exist_ok=True)
 
 # --- Plot 1: capital burden by fate -------------------------------------------------
@@ -41,7 +43,7 @@ for ax in (ax1, ax2):
     ax.spines[["top", "right"]].set_visible(False)
 fig.suptitle("Dead stock costs no more to buy — it costs far more to hold", fontsize=12)
 plt.tight_layout()
-plt.savefig(os.path.join(PLOT_DIR, "capital_weeks_by_fate.png"), dpi=110)
+plt.savefig(os.path.join(PLOT_DIR, "figure_04_capital_weeks_by_fate.png"), dpi=110)
 plt.close(fig)
 
 # --- Plot 2: recovery by exit route -------------------------------------------------
@@ -75,7 +77,7 @@ ax.set_xlabel("capital recovered (% of landed cost)")
 ax.set_title("Disposal route decides how much capital survives", fontsize=12)
 ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
-plt.savefig(os.path.join(PLOT_DIR, "recovery_by_exit_route.png"), dpi=110)
+plt.savefig(os.path.join(PLOT_DIR, "figure_05_recovery_by_exit_route.png"), dpi=110)
 plt.close(fig)
 
-print("wrote capital_weeks_by_fate.png and recovery_by_exit_route.png")
+print("wrote figure_04_capital_weeks_by_fate.png and figure_05_recovery_by_exit_route.png")

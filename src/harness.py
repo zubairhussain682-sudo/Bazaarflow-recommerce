@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sqlalchemy import create_engine
 
-PLOT_DIR = os.path.join(os.path.dirname(__file__), "plots")
+PLOT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
 os.makedirs(PLOT_DIR, exist_ok=True)
 
 # Connection reads from db/my.cnf (gitignored) — credentials never hardcoded, never committed.
@@ -30,7 +30,7 @@ def pull(sql, engine=None):
 
 def shape(series, name=None, kind="auto", log=False, bins=60, fname=None):
     """
-    Render one column's shape to a PNG in analysis/plots/.
+    Render one column's shape to a PNG in figures/.
     Reports NULL count explicitly (matplotlib drops NaN silently — the count is taken
     from the raw series BEFORE plotting, or the picture lies about completeness).
     kind='hist' | 'ecdf' | 'auto' (auto -> ecdf when skew is high; heavy tails break histograms).

@@ -1,5 +1,5 @@
 -- Post-load verification. Shows numbers; asserts nothing.
--- Expected values are checked against the CSVs by db/load_and_verify.py.
+-- Expected values are checked against the CSVs by scripts/setup/load_and_verify.py.
 
 SELECT '--- (a) row counts ---' AS section;
 SELECT 'sellers' AS table_name, COUNT(*) AS db_rows FROM sellers

@@ -1,27 +1,19 @@
-# large data files — full tables held out of the repo (see README)
-output/*.csv
-
-# but keep the small samples
-!output/samples/
+# full-resolution tables stay in the local analysis environment, outside Git (see data/README.md)
+output/
 
 # Claude Code working directory
 .claude/
 
 # Python bytecode
-analysis/__pycache__/
+__pycache__/
+*.pyc
 
 # credentials / config — never commit
 db/my.cnf
+*.cnf
+.mylogin.cnf
 *.env
 .env
-
-# regenerable plots — ignored by default, except the committed evidence plots
-analysis/plots/*
-!analysis/plots/acquisition_cost.png
-!analysis/plots/refurb_cost.png
-!analysis/plots/recovery_value_resolved_recovery_bearing.png
-!analysis/plots/capital_weeks_by_fate.png
-!analysis/plots/recovery_by_exit_route.png
 
 # OS cruft
 .DS_Store

@@ -75,18 +75,35 @@ Three disciplines hold throughout:
    condition: the observation that would prove it wrong. The analysis stops at
    prescription — it does not model post-intervention outcomes.
 
-## 5. Repository structure
+## 5. How to read this repository
 
-| Path | What it is |
-|---|---|
-| `output/samples/` | Sample tables — 200 rows of each of the eight tables — shipped to show structure |
-| `output/` | The eight analysis-ready tables (~1.8M funnel events) plus `schema.sql`. The full tables are regenerable from the generator and available on request; the repository ships the samples above |
-| `db/` | MySQL load scripts with faithful NULL semantics, and post-load verification |
+1. **[The analysis journal](docs/analysis_journal.md)** — the reasoning in the order it happened, with each figure shown beside the question it answered.
+2. **[SQL](sql/README.md)** — one query file per question, each linked to the journal entry it supports.
+3. **[Figures](figures/README.md)** — every chart, what it shows and where it is discussed.
+4. **[Data](data/README.md)** — what is and is not stored here, with sample rows of every table.
 
-**Setup:** with the full tables in `output/`, `python db/load_and_verify.py
---database bazaarflow_ii` creates the database, loads all eight tables, and
-verifies row counts and NULL integrity against source. The repository ships
-only the samples, so request or regenerate the full tables before running it.
+```text
+README.md                     this overview
+docs/
+  analysis_journal.md         how the reasoning developed, figure by figure
+figures/
+  README.md                   index: what each figure shows and where it is discussed
+  figure_*.png                the figures themselves
+sql/
+  schema_understanding/       table definitions and the shape of supply
+  data_audit/                 does a field mean what it claims — checks before any seller is read
+  diagnostics/                queries behind scope decisions
+src/
+  harness.py                  SQL pull → distribution shape, with explicit NULL reporting
+scripts/
+  figures/                    the scripts that draw the published figures
+  setup/                      database load and post-load verification
+data/
+  README.md                   what is and is not stored here
+  samples/                    200 rows of each of the eight tables
+```
+
+**Setup:** with the full tables available locally, `python scripts/setup/load_and_verify.py --database bazaarflow_ii` creates the database, loads all eight tables, and verifies row counts and NULL integrity against source. The full tables are kept outside Git — see [data](data/README.md).
 
 ---
 
